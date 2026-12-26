@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop Pet Food, Feed &amp; Supplies | Western Feed &amp; Pet Supply</title>
+<meta name="description" content="Shop dog and cat food, horse feed, hay, wild bird seed and small animal supplies with local delivery and pickup.">
+<link rel="icon" href="assets/img/logo-badge.png">
+<link rel="stylesheet" href="css/style.css?v=20">
+</head>
+<body data-page="shop">
+<div id="site-header"></div>
+<main>
+<section class="shopbar">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Home</a><span><a href="shop.html">Shop</a></span><span id="shopCrumb">All products</span></div>
+    <h1 id="shopTitle">All Products</h1>
+    <div class="pet-scroll">
+      <button class="pet-scroll__btn pet-scroll__btn--prev" type="button" data-ps="-1" aria-label="Scroll categories left" hidden></button>
+      <nav class="pet-tabs" id="petTabs" aria-label="Shop by pet"></nav>
+      <button class="pet-scroll__btn pet-scroll__btn--next" type="button" data-ps="1" aria-label="Scroll categories right" hidden></button>
+    </div>
+  </div>
+</section>
+<section class="shopx">
+  <div class="container shop">
+    <aside class="filters" id="filters" aria-label="Filters"></aside>
+    <div class="shop__main">
+      <div class="toolbar">
+        <button class="btn-filter" id="openFilters" type="button"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg> Filters <span class="btn-filter__n" id="filterCount" hidden></span></button>
+        <form class="shop-search" id="shopSearch" role="search" onsubmit="return false">
+          <span class="shop-search__ic" id="shopSearchIc"></span>
+          <input type="search" id="shopQ" placeholder="Search products, brands, pets…" autocomplete="off" aria-label="Search products">
+          <button type="button" class="shop-search__x" id="shopQx" aria-label="Clear search" hidden></button>
+        </form>
+        <span class="toolbar__count" id="resCount" aria-live="polite"></span>
+        <div class="toolbar__right">
+          <div class="view-toggle" role="group" aria-label="Products per row">
+            <button type="button" data-cols="3" aria-label="3 per row"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="9.5" y="3" width="5" height="5" rx="1"/><rect x="16" y="3" width="5" height="5" rx="1"/><rect x="3" y="10" width="5" height="5" rx="1"/><rect x="9.5" y="10" width="5" height="5" rx="1"/><rect x="16" y="10" width="5" height="5" rx="1"/></svg></button>
+            <button type="button" data-cols="4" aria-label="4 per row"><svg class="icon" viewBox="0 0 24 24"><rect x="2.5" y="3" width="3.8" height="3.8" rx=".8"/><rect x="7.6" y="3" width="3.8" height="3.8" rx=".8"/><rect x="12.7" y="3" width="3.8" height="3.8" rx=".8"/><rect x="17.8" y="3" width="3.8" height="3.8" rx=".8"/><rect x="2.5" y="8.5" width="3.8" height="3.8" rx=".8"/><rect x="7.6" y="8.5" width="3.8" height="3.8" rx=".8"/><rect x="12.7" y="8.5" width="3.8" height="3.8" rx=".8"/><rect x="17.8" y="8.5" width="3.8" height="3.8" rx=".8"/></svg></button>
+          </div>
+          <label class="sortbox"><span>Sort by</span><select id="sort"><option value="featured">Featured</option><option value="best">Best selling</option><option value="new">Newest</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="rating">Top rated</option></select></label>
+        </div>
+      </div>
+      <div class="quick" id="quickChips" role="group" aria-label="Quick filters"></div>
+      <div class="active-chips" id="activeChips"></div>
+      <div class="grid grid--3 shop__grid" id="shopGrid"></div>
+    </div>
+  </div>
+</section>
+</main>
+<div id="site-footer"></div>
+<div class="modal" id="modal" aria-live="polite"></div>
+<script src="js/data.js?v=20"></script>
+<script src="js/core.js?v=20"></script>
+<script src="js/pages.js?v=20"></script>
+</body>
+</html>

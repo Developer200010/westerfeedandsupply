@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Locations &amp; Hours | Western Feed &amp; Pet Supply</title>
+<meta name="description" content="Western Feed &amp; Pet Supply stores in Carmichael, Sacramento and Orangevale, hours, phone and shot clinics.">
+<link rel="icon" href="assets/img/logo-badge.png">
+<link rel="stylesheet" href="css/style.css?v=20">
+</head>
+<body data-page="locations">
+<div id="site-header"></div>
+<main>
+<section class="lochero"><div class="container lochero__inner">
+  <div class="lochero__copy">
+    <div class="crumbs"><a href="index.html">Home</a><span>Locations &amp; Hours</span></div>
+    <h1>Our Stores</h1>
+    <p>Three Sacramento area stores, open 7 days a week. Pickup, curbside and local delivery at every location.</p>
+    <ul class="lochero__facts" id="locFacts"></ul>
+  </div>
+  <form class="lochero__find" id="locFind" novalidate>
+    <label for="locZip">Find your nearest store</label>
+    <div class="lochero__bar"><span id="locPin"></span><input id="locZip" inputmode="numeric" maxlength="5" placeholder="Enter your ZIP code" aria-describedby="locMsg"><button class="btn btn--primary" type="submit">Find</button></div>
+    <p class="lochero__msg" id="locMsg" aria-live="polite">Or pick a store below to see hours, map and services.</p>
+  </form>
+</div></section>
+<section class="section locs"><div class="container"><div class="locs__grid reveal-stagger" id="storeGrid"></div></div></section>
+<section class="section section--paper" id="clinics"><div class="container">
+  <div class="split" style="margin-bottom:40px">
+    <div class="reveal"><h2>Weekend Shot Clinics</h2><p>A mobile care clinic staffed by professional, caring, licensed veterinarians visits each Western Feed &amp; Pet Supply location.</p><p>Canine and feline vaccinations, blood testing, fecal testing, microchipping, de-worming and heartworm prevention are all available. For questions about previous visits, records or pricing call <a href="tel:18004277973" style="text-decoration:underline">1-800-427-7973</a> or visit VIPPetCare.com.</p></div>
+    <div class="split__img reveal"><img src="assets/img/shot-clinic.jpg" alt="Shot clinic"></div>
+  </div>
+  <div class="grid grid--3 reveal-stagger" id="clinicGrid"></div>
+</div></section>
+</main>
+<div id="site-footer"></div>
+<div class="modal" id="modal" aria-live="polite"></div>
+<script src="js/data.js?v=20"></script>
+<script src="js/core.js?v=20"></script>
+<script src="js/pages.js?v=20"></script>
+</body>
+</html>

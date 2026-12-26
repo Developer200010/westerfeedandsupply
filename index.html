@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Western Feed & Pet Supply | Pet Food, Feed & Supplies, Sacramento Since 1932</title>
+<meta name="description" content="Dog and cat food, horse feed, hay, wild bird seed and supplies with free local delivery, in-store pickup and curbside at three Sacramento-area stores.">
+<link rel="icon" href="assets/img/logo-badge.png">
+<link rel="stylesheet" href="css/style.css?v=20">
+</head>
+<body data-page="home">
+<div id="site-header"></div>
+
+<main>
+  <!-- ===== Hero (full-bleed slider) ===== -->
+  <section class="hs" aria-label="Featured" aria-roledescription="carousel">
+    <div class="hs__slides">
+
+      <article class="hs__slide is-active" data-label="Every animal">
+        <img class="hs__img" src="assets/img/hero/family.jpg" alt="Happy dog and cat together">
+        <div class="container hs__content">
+          <h1 class="hs__title"><span class="ln">Everything they love,</span><span class="ln">in one place.</span></h1>
+          <p class="hs__text"><span class="ln">Food, feed, hay and supplies for dogs,</span><span class="ln">cats, horses, birds and more,</span><span class="ln">since 1932 in Sacramento.</span></p>
+          <div class="hs__ctas"><a href="shop.html" class="btn btn--accent">Shop now <i data-ic="arrow"></i></a><a href="locations.html" class="btn btn--glass">Visit a store</a></div>
+        </div>
+      </article>
+
+      <article class="hs__slide" data-label="Cats">
+        <img class="hs__img" src="assets/img/hero/cat.jpg" alt="Cat relaxing at home" loading="lazy">
+        <div class="container hs__content">
+          <h2 class="hs__title"><span class="ln">Complete nutrition</span><span class="ln">for every cat.</span></h2>
+          <p class="hs__text"><span class="ln">Grain-free dry food, treats and litter,</span><span class="ln">from brands our team trusts,</span><span class="ln">delivered free over $49.</span></p>
+          <div class="hs__ctas"><a href="shop.html?pet=cat" class="btn btn--accent">Shop cat food <i data-ic="arrow"></i></a><a href="blog.html?post=switch-cat-food" class="btn btn--glass">Food switching tips</a></div>
+        </div>
+      </article>
+
+      <article class="hs__slide" data-label="Horse & hay">
+        <img class="hs__img" src="assets/img/hero/horse.jpg" alt="White horse galloping" loading="lazy">
+        <div class="container hs__content">
+          <h2 class="hs__title"><span class="ln">Heavy feed and hay?</span><span class="ln">We deliver.</span></h2>
+          <p class="hs__text"><span class="ln">Feed, hay and heavy 50 lb bags carried</span><span class="ln">to your door, garage or barn,</span><span class="ln">or loaded curbside.</span></p>
+          <div class="hs__ctas"><a href="delivery.html" class="btn btn--accent">See delivery days <i data-ic="arrow"></i></a><a href="shop.html?pet=horse" class="btn btn--glass">Shop horse feed</a></div>
+        </div>
+      </article>
+
+      <article class="hs__slide" data-label="December deals">
+        <img class="hs__img" src="assets/img/hero/dog.jpg" alt="Puppy holding a flower" loading="lazy">
+        <div class="container hs__content">
+          <h2 class="hs__title"><span class="ln">Stocking stuffers,</span><span class="ln">from $3.99.</span></h2>
+          <p class="hs__text"><span class="ln">Biscuits, dental chews, toys and more,</span><span class="ln">plus 20% off all CBD this month,</span><span class="ln">while supplies last.</span></p>
+          <div class="hs__ctas"><a href="specials.html" class="btn btn--accent">Shop December deals <i data-ic="arrow"></i></a><a href="specials.html#coupons" class="btn btn--glass">Coupon codes</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== 4. Shop by Category ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head sec-head--center reveal"><h2>Shop by Category</h2></div>
+    </div>
+    <div class="ccats" id="catGrid" aria-label="Shop by category"></div>
+    <div class="container">
+      <div class="ccats__more reveal"><a href="shop.html" class="btn btn--outline">Shop all products <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </section>
+
+  <!-- ===== 5. Delivery and Pickup (interactive chooser) ===== -->
+  <section class="section section--soft" id="fulfilment">
+    <div class="container">
+      <div class="sec-head sec-head--center reveal"><h2>Delivery and Pickup</h2></div>
+      <div class="fxs reveal-stagger">
+        <a class="fxs__col fxs__col--del" href="delivery.html"><span class="fxs__ic"><span data-ic="truck"></span></span><h3>Local Delivery</h3><p>Free over $49, order by <b data-cutoff>2pm</b> for the next delivery day.</p></a>
+        <a class="fxs__col fxs__col--pick" href="delivery.html#pickup"><span class="fxs__ic"><span data-ic="store"></span></span><h3>In-Store Pickup</h3><p>Always free and ready in about 2 hours.</p></a>
+        <a class="fxs__col fxs__col--curb" href="delivery.html#pickup"><span class="fxs__ic"><span data-ic="car"></span></span><h3>Curbside Pickup</h3><p>Call when you arrive and we load your car.</p></a>
+      </div>
+      <div class="fxs__zip reveal">
+        <span class="fxs__ziplabel">Do we deliver to you?</span>
+        <div class="fxs__zipbox">
+          <form class="zip-form" data-zip><input type="text" inputmode="numeric" maxlength="5" placeholder="ZIP code" aria-label="ZIP code"><button class="btn btn--primary btn--sm" type="submit">Check</button></form>
+          <div class="zip-result" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 6. Featured Brands ===== -->
+  <section class="section brandx">
+    <div class="container">
+      <div class="sec-head sec-head--center reveal"><h2>Featured Brands</h2></div>
+    </div>
+    <div class="blogos reveal" id="brandGrid" aria-label="Brands we carry"></div>
+    <div class="container sec-more reveal"><a href="brands.html" class="btn btn--outline">See all brands <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </section>
+
+  <!-- ===== 7. Best Sellers ===== -->
+  <section class="section section--soft">
+    <div class="container">
+      <div class="sec-head sec-head--center reveal"><h2>Best Sellers</h2></div>
+      <div class="carousel" data-carousel><div class="carousel__track" id="bestTrack"></div></div>
+      <div class="sec-more reveal"><div class="carousel__nav"><button class="circle-btn" data-dir="-1" aria-label="Scroll left"><svg class="icon" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="circle-btn" data-dir="1" aria-label="Scroll right"><svg class="icon" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div><a href="shop.html?sort=best" class="btn btn--outline">View all best sellers <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </section>
+
+  <!-- ===== 8. New Arrivals ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head sec-head--center reveal"><h2>New Arrivals</h2></div>
+      <a class="newx__banner reveal" href="specials.html">
+        <div class="newx__copy"><span class="tag tag--accent">Featured collection</span><h3>Holiday stocking stuffers</h3><p>Treats and chews from $3.99, plus 20% off all CBD this month.</p><span class="btn btn--accent btn--sm">Shop the collection <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        <div class="newx__img"><img src="assets/img/special-holiday.jpg" alt="Holiday stocking stuffers" loading="lazy"></div>
+      </a>
+      <div class="grid grid--4 reveal-stagger" id="newGrid"></div>
+      <div class="sec-more reveal"><a href="shop.html?sort=new" class="btn btn--outline">Shop new arrivals <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </section>
+
+  <!-- ===== 9. Subscribe and Save ===== -->
+  <section class="section section--soft">
+    <div class="container subx">
+      <div class="sec-head sec-head--center reveal"><h2>Subscribe and Save 5%</h2></div>
+      <div class="grid grid--4 subx__grid reveal-stagger" id="subGrid"></div>
+      <div class="subx__ctas reveal"><a href="autoship.html" class="btn btn--primary">Start Autoship</a><a href="account.html" class="btn btn--outline">Manage subscriptions</a></div>
+    </div>
+  </section>
+
+  <!-- ===== 10. About Western Feed ===== -->
+  <section class="section">
+    <div class="container"><div class="sec-head sec-head--center reveal"><h2>About Western Feed</h2></div></div>
+    <div class="container aboutx">
+      <div class="aboutx__media reveal">
+        <img class="aboutx__main" src="assets/img/store-carmichael.jpg" alt="Western Feed &amp; Pet Supply Carmichael store" loading="lazy">
+        <img class="aboutx__inset" src="assets/img/history-old-store.jpg" alt="The original Stewart’s Feed Mill" loading="lazy">
+        <div class="aboutx__badge"><b>90+</b><small>Years in Sacramento</small></div>
+      </div>
+      <div class="aboutx__copy reveal">
+        <p>What started as Stewart’s Feed Mill in 1932 is now three neighborhood stores in Carmichael, Sacramento and Orangevale. We stock quality food, feed, hay and supplies for dogs, cats, horses, birds and small animals.</p>
+        <p>Our team knows feed. Ask us anything, from switching your cat’s food to choosing a senior horse feed, and we will point you to the right product.</p>
+        <div class="aboutx__stats"><div><b>1932</b><small>Family owned since</small></div><div><b>3</b><small>Local stores</small></div><div><b>4.8★</b><small>Google rating</small></div></div>
+        <a href="about.html" class="btn btn--primary">Read our story</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 11. Customer Reviews ===== -->
+  <section class="section section--soft">
+    <div class="container">
+      <div class="sec-head sec-head--center reveal"><h2>Customer Reviews</h2></div>
+      <div class="carousel" data-carousel><div class="carousel__track carousel__track--3" id="reviewTrack"></div></div>
+      <div class="sec-more reveal"><div class="carousel__nav"><button class="circle-btn" data-dir="-1" aria-label="Scroll left"><svg class="icon" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="circle-btn" data-dir="1" aria-label="Scroll right"><svg class="icon" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div><span class="g-rating"><b>4.8</b><span class="stars">★★★★★</span> on Google</span><a href="https://www.google.com/search?q=Western+Feed+and+Pet+Supply+Carmichael+reviews" target="_blank" rel="noopener" class="btn btn--outline">Read Google reviews <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </section>
+
+  <!-- ===== 12. Newsletter ===== -->
+  <section class="section">
+    <div class="container">
+      <form class="nlx reveal" data-news>
+        <h2>Get our deals and news first</h2>
+        <div class="nlx__bar">
+          <span class="nlx__ic" data-ic="mail"></span>
+          <input type="email" required placeholder="Enter your email address" aria-label="Email address" autocomplete="email">
+          <button class="btn btn--accent">Subscribe</button>
+        </div>
+        <div class="nlx__pets" role="group" aria-label="Tailor emails to your pets (optional)">
+          <span class="nlx__label">Tailor it to your pets <em>(optional)</em></span>
+          <button type="button" class="chip nlx__pet" aria-pressed="false"><img src="assets/img/pets/dog.jpg" alt="" loading="lazy"><span>Dog</span></button><button type="button" class="chip nlx__pet" aria-pressed="false"><img src="assets/img/pets/cat.jpg" alt="" loading="lazy"><span>Cat</span></button><button type="button" class="chip nlx__pet" aria-pressed="false"><img src="assets/img/pets/horse.jpg" alt="" loading="lazy"><span>Horse</span></button><button type="button" class="chip nlx__pet" aria-pressed="false"><img src="assets/img/pets/bird.jpg" alt="" loading="lazy"><span>Birds</span></button><button type="button" class="chip nlx__pet" aria-pressed="false"><img src="assets/img/pets/small.jpg" alt="" loading="lazy"><span>Small animal</span></button>
+        </div>
+        <ul class="nlx__perks"><li><i data-ic="check"></i>Monthly deals</li><li><i data-ic="check"></i>In-store coupons</li><li><i data-ic="check"></i>Unsubscribe anytime</li></ul>
+        <p class="nlx__done" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== 13. Store Locations and Contact ===== -->
+  <section class="section section--soft" id="stores">
+    <div class="container">
+      <div class="sec-head sec-head--center reveal"><h2>Store Locations</h2></div>
+      <div class="stx reveal">
+        <div class="stx__map"><iframe id="stxMap" title="Store map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        <div class="stx__card">
+          <div class="stx__tabs" id="storeList" role="tablist" aria-label="Choose a store"></div>
+          <div class="stx__panel" id="storePanel" role="tabpanel" aria-live="polite"></div>
+          <form class="stx__find" id="storeFind" novalidate>
+            <label for="stxZip">Not sure which store is closest?</label>
+            <div class="stx__bar"><span data-ic="pin"></span><input id="stxZip" inputmode="numeric" maxlength="5" placeholder="Enter your ZIP"><button class="btn btn--primary btn--sm" type="submit">Find</button></div>
+            <p class="stx__msg" id="storeMsg" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+      <div class="sec-more reveal"><a href="contact.html" class="btn btn--primary">Contact us <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="js/data.js?v=20"></script>
+<script src="js/core.js?v=20"></script>
+<script src="js/pages.js?v=20"></script>
+</body>
+</html>
