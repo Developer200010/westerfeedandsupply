@@ -2008,3 +2008,20 @@ html.no-scroll{overflow:hidden}
   .hs__ctas{gap:10px}
   .hs__ctas .btn{height:46px}
 }
+
+/* Store finder on phones: no map, card only */
+@media (max-width:640px){
+  .stx__map{display:none}
+  .stx .stx__card{margin:0;box-shadow:0 10px 30px rgba(6,26,51,.1);border:1px solid var(--line)}
+}
+
+/* Hero on phones: shorter, subject framed above the text */
+@media (max-width:640px){
+  .hs{height:clamp(480px,74svh,580px);min-height:0}
+  .hs__img{object-position:center 22%}
+  .hs__slide::after{background:linear-gradient(0deg,rgba(6,26,51,.95) 0%,rgba(6,26,51,.8) 38%,rgba(6,26,51,.2) 66%,rgba(6,26,51,0) 85%)}
+  .hs__title{font-size:clamp(24px,7vw,30px);margin-bottom:10px}
+  .hs__text{font-size:14px;line-height:1.55;margin-bottom:16px}
+  .hs .container.hs__content{padding-bottom:24px}
+  .hs__ctas .btn{height:44px}
+}

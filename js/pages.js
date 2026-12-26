@@ -114,10 +114,12 @@ function home(){
   const tel = s => 'tel:' + s.phone.replace(/\D/g,'');
   const today = new Date().getDay(), week = [1,2,3,4,5,6,0], DN = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   let curStore = null, hoursOpen = false;
+  const mqMap = matchMedia('(max-width:640px)'); // phones: map hidden, so do not load it
+  mqMap.addEventListener('change', ()=>{ if(!mqMap.matches && curStore && !$('#stxMap').src) drawStore(curStore); });
   $('#storeList').innerHTML = D.stores.map(s=>{ const st=W.storeStatus(s); return `<button type="button" class="stx__tab" role="tab" aria-selected="false" data-store="${s.id}"><i class="${st.open?'is-open':''}"></i>${s.name}</button>`; }).join('');
   const drawStore = id => {
     const s=D.stores.find(x=>x.id===id); if(!s) return; const st=W.storeStatus(s); const h=W.hoursFor(s,today); const zone=D.zones.find(z=>z.store===s.id);
-    if(curStore!==id){ $('#stxMap').src = mapSrc(s); $('#stxMap').title = `Map of the ${s.name} store`; }
+    if(curStore!==id || !$('#stxMap').src){ if(!mqMap.matches){ $('#stxMap').src = mapSrc(s); $('#stxMap').title = `Map of the ${s.name} store`; } }
     curStore = id;
     $('#storePanel').innerHTML = `
       <div class="stx__photo"><img src="${s.img}" alt="${s.name} storefront"><span class="stx__status ${st.open?'is-open':''}"><i></i>${st.text}</span>
