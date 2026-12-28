@@ -786,7 +786,7 @@ function blog(){
           ${share}
         </div>
       </header>
-      <figure class="ed-cover"><img src="${post.img}" alt="${esc(post.title)}"><figcaption>From the Barn · ${esc(post.cat)} notes from our Sacramento stores</figcaption></figure>
+      <figure class="ed-cover"><div class="ed-cover__frame" style="--cover:url('${post.img}')"><img src="${post.img}" alt="${esc(post.title)}"></div><figcaption>From the Barn · ${esc(post.cat)} notes from our Sacramento stores</figcaption></figure>
       <div class="ed-body">
         <p class="ed-lead">${esc(lead)}</p>
         ${quote?`<blockquote class="ed-quote"><p>${esc(quote)}</p><cite>Western Feed &amp; Pet Supply</cite></blockquote>`:''}
