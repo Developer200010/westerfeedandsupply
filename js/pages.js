@@ -84,11 +84,16 @@ function home(){
   $$('[data-cutoff]').forEach(el=>el.textContent = cut);
 
   $('#bestTrack').innerHTML = D.products.filter(p=>p.best).sort((a,b)=>a.best-b.best).slice(0,10).map(W.productCard).join('');
-  // brands: logo-only wall, two rows scrolling in opposite directions (each row rendered twice for a seamless loop)
-  const bTile = (b, dup) => `<a class="blogo" href="shop.html?brand=${b.id}" title="${esc(b.name)}"${dup?' aria-hidden="true" tabindex="-1"':` aria-label="Shop ${esc(b.name)}"`}>${b.logo ? `<img src="${b.logo}" alt="${dup?'':esc(b.name)}" loading="lazy"${b.invert?' class="is-invert"':''}>` : `<span class="blogo__word">${esc(b.name)}</span>`}</a>`;
-  const bRow = list => list.map(b=>bTile(b,false)).join('') + list.map(b=>bTile(b,true)).join('');
-  const half = Math.ceil(D.brands.length/2), rowB = [...D.brands.slice(half), ...D.brands.slice(0,half)];
-  $('#brandGrid').innerHTML = `<div class="blogos__row">${bRow(D.brands)}</div><div class="blogos__row blogos__row--rev">${bRow(rowB)}</div>`;
+  // brands: infinite zigzag diamond marquee. One loop = brand list x4 (always even, so the
+  // up/down pattern never breaks at the seam); two loops in the track, animated by -50%.
+  (()=>{
+    const box=$('#brandGrid'); if(!box) return;
+    const list=D.brands.map(b=>({b, n:D.products.filter(p=>p.brand===b.id).length})).sort((x,y)=>y.n-x.n);
+    const loop=[].concat(list,list,list,list);
+    const tile=({b,n},i,copy)=>`<a class="dmd${i%2?' is-low':''}" style="--i:${i%7}" href="shop.html?brand=${b.id}" title="${esc(b.name)}"${copy?' tabindex="-1" aria-hidden="true"':` aria-label="Shop ${esc(b.name)}, ${n} product${n===1?'':'s'}"`}><span class="dmd__flip"><span class="dmd__logo">${b.logo?`<img src="${b.logo}" alt=""${b.invert?' class="is-invert"':''} loading="lazy">`:`<span class="dmd__word">${esc(b.name)}</span>`}</span><span class="dmd__back"><b>${esc(b.name)}</b><small>${n} product${n===1?'':'s'}</small></span></span></a>`;
+    // only the first occurrence of each brand is focusable / announced
+    box.innerHTML=`<div class="dmdwall__track">${[0,1].map(c=>loop.map((x,i)=>tile(x,i,c||i>=list.length)).join('')).join('')}</div>`;
+  })();
   $('#reviewTrack').innerHTML = D.reviews.map(r=>`<div class="review"><span class="stars">${'★'.repeat(r.stars)}</span><p>“${esc(r.text)}”</p><div class="review__who"><span class="avatar">${r.name[0]}</span><span><b>${esc(r.name)}</b><small>${esc(r.pet)} · Google review</small></span></div></div>`).join('');
   // 8. new arrivals
   $('#newGrid').innerHTML = D.products.filter(p=>p.isNew).slice(0,4).map(W.productCard).join('');
@@ -351,7 +356,7 @@ function product(){
   const fbtSet = [p, ...fbt];
   const fbtTotal = () => $$('#fbt input:checked').reduce((a,c)=>a+W.priceAt(W.product(c.value),0),0);
   $('#fbt').innerHTML = `<div class="fbt__items">${fbtSet.map((x,i)=>`${i?'<span class="fbt__plus">+</span>':''}<label class="fbt__item"><img src="${x.img}" alt="" class="${W.imgCls(x)}"><span>${esc(x.name)}</span><b>${money(W.priceAt(x,0))}</b><input type="checkbox" value="${x.id}" checked aria-label="Include ${esc(x.name)}"></label>`).join('')}</div>
-    <div class="fbt__total"><span class="muted">Total for selected</span><b id="fbtTotal"></b><button class="btn btn--accent" id="fbtAdd">Add selected to cart</button></div>`;
+    <div class="fbt__total"><span class="muted">Total for selected</span><b id="fbtTotal"></b><button class="btn btn--accent" id="fbtAdd">Add selected to cart <svg class="icon icon--arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>`;
   const updFbt = () => $('#fbtTotal').textContent = money(fbtTotal());
   $('#fbt').addEventListener('change', updFbt); updFbt();
   $('#fbtAdd').addEventListener('click', ()=>{ $$('#fbt input:checked').forEach(c=>W.cart.add(c.value,0,1)); W.openCartDrawer(); });
@@ -633,7 +638,8 @@ function autoship(){ $('#autoGrid').innerHTML = D.products.filter(p=>p.subscribe
 
 /* ---------- Delivery ---------- */
 function delivery(){
-  $('#zoneTable').innerHTML = `<table class="ztable"><thead><tr><th>Delivering store</th><th>ZIP codes served</th><th>Delivery days</th><th>Fee</th><th>Minimum</th></tr></thead><tbody>${D.zones.map(z=>{ const s=D.stores.find(x=>x.id===z.store); return `<tr><td><b>${s.name}</b><br><small class="muted">${s.address}</small></td><td>${z.zips.map(x=>`<span class="pill">${x}</span>`).join('')}</td><td>${z.days.map(d=>W.DAYL[d]).join(', ')}</td><td>${money(z.fee)}<br><small class="muted">Free over $${D.freeDeliveryMin}</small></td><td>${money(z.min)}</td></tr>`; }).join('')}</tbody></table>`;
+  const zt=$('#zoneTable'); if(!zt) return;
+  zt.innerHTML = `<table class="ztable"><thead><tr><th>Delivering store</th><th>ZIP codes served</th><th>Delivery days</th><th>Fee</th><th>Minimum</th></tr></thead><tbody>${D.zones.map(z=>{ const s=D.stores.find(x=>x.id===z.store); return `<tr><td><b>${s.name}</b><br><small class="muted">${s.address}</small></td><td>${z.zips.map(x=>`<span class="pill">${x}</span>`).join('')}</td><td>${z.days.map(d=>W.DAYL[d]).join(', ')}</td><td>${money(z.fee)}<br><small class="muted">Free over $${D.freeDeliveryMin}</small></td><td>${money(z.min)}</td></tr>`; }).join('')}</tbody></table>`;
 }
 
 /* ---------- Locations ---------- */

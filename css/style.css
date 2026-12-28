@@ -2139,6 +2139,9 @@ html.no-scroll{overflow:hidden}
 @media (max-width:640px){
   .hs__slide--top .hs__title{font-size:clamp(22px,7vw,30px)}
   .hs__slide--top .hs__ctas .btn{height:40px;padding:0 16px;font-size:13px}
+  /* buttons sit lower, between the title and the animals; reserve the extra room above the photo */
+  .hs__slide--top .hs__ctas{margin-top:clamp(14px,6vw,28px)}
+  .hs .hs__slide.hs__slide--top{padding-top:clamp(132px,34vw,198px)}
 }
 
 /* =========================================================
@@ -2162,3 +2165,190 @@ p{font-family:var(--mono);font-size:16px!important;line-height:1.75;letter-spaci
    ========================================================= */
 :root{--sans:'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;--mono:var(--sans)}
 button,input,select,textarea,optgroup{font-family:inherit}
+
+/* Shop by Brand mega menu: logo-only wall (4 x 2) */
+.mega .mega__inner.mega__inner--brands{display:block;grid-template-columns:none}
+.mbl-wall__head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+.mbl-wall__head h4{margin:0;font-size:16px}
+.mbl-wall__head span{font-size:13px;color:var(--muted)}
+.mbl-wall__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--line);gap:1px}
+.mega .mbl{position:relative;display:grid;place-items:center;height:110px;padding:22px 30px;background:#fff;transition:background .25s}
+.mbl img{max-width:100%;max-height:54px;width:auto;height:auto;object-fit:contain;transition:transform .35s var(--ease)}
+.mbl img.is-invert{filter:invert(1)}
+.mbl__word{font-size:20px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--primary);transition:color .3s}
+.mega .mbl:hover{background:var(--cream-2)}
+.mbl:hover img{transform:scale(1.06)}
+.mbl:hover img.is-invert{filter:invert(1)}
+.mbl:hover .mbl__word{color:var(--accent)}
+.mega .mbl--all{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--primary);color:#fff;font-size:15px;font-weight:600}
+.mega .mbl--all:hover{background:var(--primary);color:#fff}
+.mbl--all .icon{width:18px;height:18px;transition:transform .3s var(--ease)}
+.mbl--all:hover .icon{transform:translateX(5px)}
+@media (max-width:1024px){
+  .mbl-wall__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mega .mbl{height:90px;padding:16px 22px}
+  .mbl img{max-height:44px}
+}
+
+/* How Autoship Works: connected timeline */
+@media (min-width:901px) and (max-width:1024px){.steps--flow{grid-template-columns:repeat(4,1fr);gap:16px}.steps--flow .step p{font-size:14px!important}}
+.steps--flow{position:relative;gap:28px;max-width:1080px;margin:0 auto}
+.steps--flow::before{content:"";position:absolute;top:46px;left:12.5%;right:12.5%;border-top:2px dashed var(--line-2);z-index:0}
+.steps--flow .step{background:none;border:0;padding:0 6px;text-align:center;display:flex;flex-direction:column;align-items:center;z-index:1}
+.steps--flow .step:hover{transform:none}
+.steps--flow .step::before{content:counter(s);top:0;right:auto;left:calc(50% + 22px);z-index:2;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;opacity:1;font-size:13px;font-weight:700;box-shadow:0 0 0 4px #fff}
+.steps--flow .step .trust__ic{width:92px;height:92px;margin:0 0 22px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1.5px solid var(--line);color:var(--primary);box-shadow:0 14px 30px -18px rgba(11,37,69,.35);transition:background .3s,color .3s,border-color .3s,transform .35s var(--ease)}
+.steps--flow .step .trust__ic .icon{width:34px;height:34px}
+.steps--flow .step:hover .trust__ic{background:var(--primary);border-color:var(--primary);color:#fff;transform:translateY(-4px)}
+.steps--flow .step h3{font-size:1.15rem;margin-bottom:8px}
+.steps--flow .step p{color:var(--body);max-width:240px;margin:0 auto}
+@media (max-width:900px){
+  .steps--flow{grid-template-columns:1fr;gap:0;max-width:520px}
+  .steps--flow::before{top:36px;bottom:36px;left:36px;right:auto;border-top:0;border-left:2px dashed var(--line-2)}
+  .steps--flow .step{display:grid;grid-template-columns:72px 1fr;column-gap:18px;text-align:left;align-items:start;padding:0 0 26px}
+  .steps--flow .step:last-child{padding-bottom:0}
+  .steps--flow .step .trust__ic{grid-row:span 2;width:72px;height:72px;margin:0}
+  .steps--flow .step .trust__ic .icon{width:28px;height:28px}
+  .steps--flow .step::before{left:50px;top:-4px;width:24px;height:24px;font-size:12px}
+  .steps--flow .step h3{margin:12px 0 4px}
+  .steps--flow .step p{max-width:none;margin:0}
+}
+
+/* About > Our History: compact timeline paragraphs */
+.atl__item p{font-size:14px!important;line-height:1.6;color:var(--muted)}
+@media (max-width:640px){.atl__item p{font-size:13.5px!important}}
+
+/* About > Our History: ascending staircase (each later year one step higher) */
+.atl{--step:34px;align-items:start;padding-top:8px}
+.atl::before{display:none}
+.atl__item:nth-child(1){margin-top:calc(var(--step) * 4)}
+.atl__item:nth-child(2){margin-top:calc(var(--step) * 3)}
+.atl__item:nth-child(3){margin-top:calc(var(--step) * 2)}
+.atl__item:nth-child(4){margin-top:var(--step)}
+.atl__item:nth-child(5){margin-top:0}
+.atl__dot{z-index:1}
+/* stepped connector: across to the next column, then up one step */
+.atl__item:not(:last-child)::after{content:"";position:absolute;left:10px;top:calc(10px - var(--step));width:calc(100% + 18px);height:var(--step);border-bottom:2px solid var(--line-2);border-right:2px solid var(--line-2);border-bottom-right-radius:14px;pointer-events:none}
+.atl__item:last-child .atl__dot{background:var(--accent);box-shadow:0 0 0 6px var(--accent-soft)}
+@media (max-width:1024px){.atl{--step:26px;padding-top:4px}}
+
+/* About > What We Stand For: one light panel, 4 divided columns (site palette) */
+.avals{counter-reset:av;gap:0;background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.aval{counter-increment:av;position:relative;padding:34px 28px 30px;border:0;border-radius:0;background:transparent;transition:background .3s}
+.aval+.aval{border-left:1px solid var(--line)}
+.aval:hover{transform:none;box-shadow:none;background:var(--cream-2)}
+.aval::after{content:"0" counter(av);position:absolute;top:24px;right:24px;font-family:var(--serif);font-size:40px;font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--line-2);transition:-webkit-text-stroke-color .3s}
+.aval:hover::after{-webkit-text-stroke-color:var(--sky)}
+.aval .aval__ic{width:52px;height:52px;border-radius:50%;margin-bottom:20px;transition:transform .35s var(--ease)}
+.aval:hover .aval__ic{transform:translateY(-3px)}
+.aval h3{color:var(--ink);font-size:18px;margin:0 0 8px}
+.aval h3::after{content:"";display:block;width:26px;height:3px;margin-top:12px;border-radius:3px;background:var(--accent);transition:width .35s var(--ease)}
+.aval:hover h3::after{width:52px}
+.aval p{color:var(--body);font-size:14.5px!important;line-height:1.65}
+@media (max-width:1024px){
+  .aval:nth-child(3){border-left:0}
+  .aval:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (max-width:640px){
+  .avals{border-radius:20px}
+  .aval{padding:26px 22px 24px}
+  .aval+.aval{border-left:0;border-top:1px solid var(--line)}
+  .aval::after{font-size:34px;top:20px;right:20px}
+  .aval p{font-size:14px!important}
+}
+
+/* Best Sellers on mobile: 2 cards per row, swipe for more */
+@media (max-width:640px){
+  .carousel #bestTrack{grid-auto-columns:calc((100% - 10px)/2);gap:10px}
+  #bestTrack .card__media{height:130px}
+  #bestTrack .card__body{padding:8px 10px 10px}
+  #bestTrack .card__rating span:last-child{display:none}
+  #bestTrack .card__title{font-size:13px}
+  #bestTrack .card__price{font-size:15px}
+  #bestTrack .card__add{padding:8px 10px}
+  #bestTrack .card__add span{display:none}
+  #bestTrack .card__badges .tag{font-size:10px;padding:3px 8px}
+}
+
+/* Featured Brands: single static wall, every brand once (no duplicate marquee rows) */
+.blogos:has(.blogos__wall){display:block;overflow:visible;padding:6px 0}
+.blogos__wall{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;max-width:var(--container);margin:0 auto;padding:0 20px}
+.blogos__wall .blogo{flex:0 0 calc((100% - 16px * 6) / 7);width:auto;min-width:0;height:104px;margin:0;padding:18px 22px}
+.blogos__wall .blogo img{max-height:52px}
+@media (max-width:1024px){
+  .blogos__wall .blogo{flex-basis:calc((100% - 16px * 3) / 4)}
+}
+@media (max-width:640px){
+  .blogos__wall{gap:10px;padding:0 16px}
+  .blogos__wall .blogo{flex-basis:calc((100% - 10px * 2) / 3);height:78px;padding:12px 14px;border-radius:14px}
+  .blogos__wall .blogo img{max-height:38px}
+  .blogos__wall .blogo__word{font-size:15px}
+}
+
+/* =========================================================
+   Dark (navy) buttons -> stronger site blue, site-wide.
+   Hover stays simple: same colour, no lift.
+   ========================================================= */
+:root{--btn-blue:#1A6FC2}
+.btn--primary,.btn--primary:hover,
+.search__box button,.search__box button:hover,
+.card__add,.card__add:hover,
+.fx__call,.fx__call:hover,
+.footer__news button,
+.mega .mbl--all,.mega .mbl--all:hover,
+.sg__all,
+.achip{background:var(--btn-blue);border-color:var(--btn-blue);color:#fff;transform:none;box-shadow:0 8px 20px -10px rgba(26,111,194,.55)}
+.btn--outline{border-color:var(--btn-blue);color:var(--btn-blue)}
+.btn--outline:hover,.circle-btn:hover,.smodal__switch button:hover,.pet-scroll__btn:hover,.sg__chip:hover,.sg__chip.is-focus{background:var(--btn-blue);border-color:var(--btn-blue);color:#fff;transform:none}
+.size.is-active,.slot.is-active,.pet-tab.is-active,.shopbar .pet-scroll .pet-tab.is-active,.letters button.is-active,.filter-pills button.is-active,.filter-pills button:hover,.dash__nav button.is-active,.price-pills button.is-on,.view-toggle button.is-active,.nlx .nlx__pet.is-on{background:var(--btn-blue);border-color:var(--btn-blue);color:#fff}
+.fx__tab.is-active{background:var(--btn-blue);box-shadow:0 12px 26px -14px rgba(26,111,194,.6)}
+
+/* =========================================================
+   Featured Brands: infinite zigzag diamond marquee
+   --d = diamond box, --g = gap, --p = horizontal pitch = (d+g)/2.
+   Each slot is --p wide; the diamond overflows it so neighbours
+   nest. Odd slots drop by --p to form the zigzag.
+   ========================================================= */
+.dmdwall{--d:170px;--g:18px;--p:calc((var(--d) + var(--g)) / 2);position:relative;overflow:hidden;padding:26px 0 34px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.dmdwall__track{display:flex;align-items:flex-start;width:max-content;animation:dmdMarquee 60s linear infinite}
+.dmdwall:hover .dmdwall__track,.dmdwall:focus-within .dmdwall__track{animation-play-state:paused}
+@keyframes dmdMarquee{to{transform:translateX(-50%)}}
+.dmd{position:relative;flex:none;display:block;width:var(--p);height:var(--d);margin-bottom:var(--p)}
+.dmd.is-low{margin-top:var(--p);margin-bottom:0}
+.dmd:hover,.dmd:focus-visible{z-index:2}
+.dmd::before{content:"";position:absolute;top:50%;left:50%;width:calc(var(--d) * .7071);height:calc(var(--d) * .7071);background:#fff;border:1px solid var(--line);border-radius:14px;
+  transform:translate(-50%,-50%) rotate(45deg);box-shadow:0 18px 34px -18px rgba(11,37,69,.28),0 2px 6px rgba(11,37,69,.04);transition:box-shadow .3s,border-color .3s,transform .35s var(--ease)}
+.dmd:hover::before,.dmd:focus-visible::before{border-color:var(--accent);box-shadow:0 24px 40px -18px rgba(229,72,43,.35),0 2px 6px rgba(11,37,69,.05);transform:translate(-50%,-50%) rotate(45deg) scale(1.05)}
+.dmd:focus-visible{outline:none}
+.dmd__logo{position:absolute;top:50%;left:50%;display:flex;align-items:center;justify-content:center;width:calc(var(--d) * .52);height:calc(var(--d) * .4);transform:translate(-50%,-50%)}
+.dmd__logo img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;transition:transform .35s var(--ease)}
+.dmd__logo img.is-invert{filter:invert(1)}
+.dmd:hover .dmd__logo img{transform:scale(1.07)}
+.dmd__word{font-size:15px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--primary)}
+@media (max-width:1100px){.dmdwall{--d:150px;--g:14px}}
+@media (max-width:640px){.dmdwall{--d:118px;--g:10px;padding:18px 0 24px}.dmdwall__track{animation-duration:45s}.dmd__word{font-size:12px}}
+@media (prefers-reduced-motion:reduce){.dmdwall__track{animation:none}.dmdwall{overflow-x:auto;scrollbar-width:none}.dmd::before,.dmd__logo img{transition:none}}
+/* ---------- Brand card effects: float (always) + flip on hover ---------- */
+/* Flip: logo and back face live in a wrapper that turns to show brand name + product count */
+.dmd{perspective:600px}
+.dmd__flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s var(--ease)}
+.dmd__logo{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.dmd__back{position:absolute;top:50%;left:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:calc(var(--d) * .56);text-align:center;
+  transform:translate(-50%,-50%) rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.dmd__back b{font-size:13px;font-weight:700;line-height:1.2;color:var(--primary-2)}
+.dmd__back small{font-size:11.5px;font-weight:600;color:var(--accent)}
+.dmd:hover .dmd__flip,.dmd:focus-visible .dmd__flip{transform:rotateY(180deg)}
+.dmd:hover .dmd__logo img{transform:none}
+/* Float: each card bobs gently, staggered so a wave ripples along the strip */
+.dmd{animation:dmdFloat 3.6s ease-in-out infinite;animation-delay:calc(var(--i) * -.5s)}
+@keyframes dmdFloat{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@media (max-width:640px){.dmd__back b{font-size:11.5px}.dmd__back small{font-size:10.5px}}
+@media (prefers-reduced-motion:reduce){.dmd{animation:none}.dmd__flip{transition:none}}
+
+/* Best Sellers on mobile: same 2-column product grid as New Arrivals (first 4 products), no carousel arrows */
+@media (max-width:640px){
+  .carousel--grid-sm .carousel__track{grid-auto-flow:row;grid-template-columns:1fr 1fr;grid-auto-columns:auto;gap:12px;overflow:visible;scroll-snap-type:none}
+  .carousel--grid-sm .carousel__track>:nth-child(n+5){display:none}
+  .section:has(.carousel--grid-sm) .carousel__nav{display:none}
+}

@@ -191,21 +191,16 @@ function megaPets(){
   </div></div>`;
 }
 function megaBrands(){
-  const n = id => D.products.filter(p=>p.brand===id).length;
-  const tiles = D.brands.map(b=>`<a class="mbr" href="shop.html?brand=${b.id}">
-      <span class="mbr__logo">${b.logo?`<img src="${b.logo}" alt=""${b.invert?' class="is-invert"':''}>`:`<b>${esc(b.name)}</b>`}</span>
-      <span class="mbr__txt"><b>${esc(b.name)}</b><small>${esc(b.tag)} · ${n(b.id)} products</small></span>
+  const tiles = D.brands.map(b=>`<a class="mbl" href="shop.html?brand=${b.id}" aria-label="Shop ${esc(b.name)}" title="${esc(b.name)}">
+      ${b.logo?`<img src="${b.logo}" alt="${esc(b.name)}"${b.invert?' class="is-invert"':''}>`:`<span class="mbl__word">${esc(b.name)}</span>`}
     </a>`).join('');
-  const tn = D.brands.find(b=>b.id==='tuscan-natural');
   return `<div class="mega"><div class="container mega__inner mega__inner--brands">
-    <div class="mbrs"><div class="mbrs__head"><h4>Shop by brand</h4><a href="brands.html" class="mbrs__all">View all brands ${icon('arrow')}</a></div>
-      <div class="mbrs__grid">${tiles}</div></div>
-    <a class="mbr-promo" href="shop.html?brand=tuscan-natural">
-      <span class="mbr-promo__img"><img src="${IMG}cat-kibble.jpg" alt=""></span>
-      <span class="mbr-promo__body"><span class="mbr-promo__logo"><img src="${tn.logo}" alt="Tuscan Natural"></span>
-        <small>Featured brand</small><b>Tuscan Natural</b><span class="mbr-promo__p">Old-world nutrition for new-world needs.</span>
-        <span class="btn btn--primary btn--sm">Shop Tuscan Natural ${icon('arrow','icon--arrow')}</span></span>
-    </a>
+    <div class="mbl-wall">
+      <div class="mbl-wall__head"><h4>Shop by brand</h4><span>${D.brands.length} brands we trust</span></div>
+      <div class="mbl-wall__grid">${tiles}
+        <a class="mbl mbl--all" href="brands.html"><span>All brands</span>${icon('arrow')}</a>
+      </div>
+    </div>
   </div></div>`;
 }
 const NAV = [

@@ -48,7 +48,7 @@ const WF_DATA = {
     { id:'tuscan-natural', name:'Tuscan Natural', tag:'Old-world nutrition', logo:IMG+'brands/tuscan-natural.png', featured:true },
     { id:'barale', name:'Barale', tag:'Local feed mill', featured:true },
     { id:'standlee', name:'Standlee', tag:'Premium forage', logo:IMG+'brands/standlee.png', featured:true },
-    { id:'purina', name:'Purina Animal Nutrition', tag:'Livestock & equine', logo:IMG+'brands/purina.svg', featured:true },
+    { id:'purina', name:'Purina Animal Nutrition', tag:'Livestock & equine', logo:IMG+'brands/purina.svg', symbolOnly:true, featured:true },
     { id:'kaytee', name:'Kaytee', tag:'Wild & pet bird', logo:IMG+'brands/kaytee.png', invert:true, featured:true },
     { id:'oxbow', name:'Oxbow', tag:'Small animal care', logo:IMG+'brands/oxbow.svg', featured:true },
     { id:'western-feed', name:'Western Feed Selects', tag:'Our in-store picks', logo:IMG+'logo.png', featured:true }
