@@ -450,6 +450,31 @@ function initCarousels(){
   });
 }
 
+/* ---------- Promo slider (full-image, one slide per view) ---------- */
+function initPromo(){
+  $$('[data-promo]').forEach(p=>{
+    const track=$('.hpromo__track',p), slides=$$('.hpromo__slide',p), dotsWrap=$('.hpromo__dots',p);
+    if(!slides.length) return;
+    let i=0, timer;
+    const dots=slides.map((_,n)=>{ const d=document.createElement('button'); d.type='button'; d.setAttribute('aria-label','Go to slide '+(n+1)); d.addEventListener('click',()=>{ go(n); restart(); }); dotsWrap.appendChild(d); return d; });
+    const cta=$('.hpromo__cta',p), ctaTxt=cta&&$('.hpromo__cta-txt',cta);
+    const mark=()=>{
+      dots.forEach((d,n)=>d.classList.toggle('is-on',n===i));
+      const s=slides[i]; if(!cta||cta.getAttribute('href')===s.getAttribute('href')) return;
+      cta.classList.add('is-swap');
+      setTimeout(()=>{ cta.href=s.getAttribute('href'); ctaTxt.textContent=s.dataset.cta||'Shop now'; cta.classList.remove('is-swap'); },180);
+    };
+    const go=n=>{ i=(n+slides.length)%slides.length; track.scrollTo({left:i*track.clientWidth}); mark(); };
+    const restart=()=>{ clearInterval(timer); timer=setInterval(()=>go(i+1),5000); };
+    $$('[data-promo-dir]',p).forEach(b=>b.addEventListener('click',()=>{ go(i+(+b.dataset.promoDir)); restart(); }));
+    let t; track.addEventListener('scroll',()=>{ clearTimeout(t); t=setTimeout(()=>{ i=Math.round(track.scrollLeft/track.clientWidth); mark(); },80); },{passive:true});
+    p.addEventListener('mouseenter',()=>clearInterval(timer));
+    p.addEventListener('mouseleave',restart);
+    window.addEventListener('resize',()=>track.scrollTo({left:i*track.clientWidth,behavior:'auto'}));
+    mark(); restart();
+  });
+}
+
 /* ---------- Accordions (FAQ / mobile menu / filters) ---------- */
 function initAccordions(){
   document.addEventListener('click', e=>{
@@ -500,6 +525,7 @@ function init(){
   document.addEventListener('keydown', e=>{ if(e.key==='Escape') closePanels(); });
   document.addEventListener('cart:change', drawCart);
   initCarousels();
+  initPromo();
   requestAnimationFrame(initReveal);
 }
 

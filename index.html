@@ -16,39 +16,11 @@
   <section class="hs" aria-label="Featured" aria-roledescription="carousel">
     <div class="hs__slides">
 
-      <article class="hs__slide is-active" data-label="Every animal">
-        <img class="hs__img" src="assets/img/hero/family.jpg" alt="Happy dog and cat together">
+      <article class="hs__slide hs__slide--top is-active" data-label="Every animal">
+        <img class="hs__img" src="assets/img/hero-img/western_feed_announcement_2560x1440.jpg" alt="Dog, cat, rabbit, parrot, goat and horse together on hay">
         <div class="container hs__content">
           <h1 class="hs__title"><span class="ln">Everything they love,</span><span class="ln">in one place.</span></h1>
-          <p class="hs__text"><span class="ln">Food, feed, hay and supplies for dogs,</span><span class="ln">cats, horses, birds and more,</span><span class="ln">since 1932 in Sacramento.</span></p>
           <div class="hs__ctas"><a href="shop.html" class="btn btn--accent">Shop now <i data-ic="arrow"></i></a><a href="locations.html" class="btn btn--glass">Visit a store</a></div>
-        </div>
-      </article>
-
-      <article class="hs__slide" data-label="Cats">
-        <img class="hs__img" src="assets/img/hero/cat.jpg" alt="Cat relaxing at home" loading="lazy">
-        <div class="container hs__content">
-          <h2 class="hs__title"><span class="ln">Complete nutrition</span><span class="ln">for every cat.</span></h2>
-          <p class="hs__text"><span class="ln">Grain-free dry food, treats and litter,</span><span class="ln">from brands our team trusts,</span><span class="ln">delivered free over $49.</span></p>
-          <div class="hs__ctas"><a href="shop.html?pet=cat" class="btn btn--accent">Shop cat food <i data-ic="arrow"></i></a><a href="blog.html?post=switch-cat-food" class="btn btn--glass">Food switching tips</a></div>
-        </div>
-      </article>
-
-      <article class="hs__slide" data-label="Horse & hay">
-        <img class="hs__img" src="assets/img/hero/horse.jpg" alt="White horse galloping" loading="lazy">
-        <div class="container hs__content">
-          <h2 class="hs__title"><span class="ln">Heavy feed and hay?</span><span class="ln">We deliver.</span></h2>
-          <p class="hs__text"><span class="ln">Feed, hay and heavy 50 lb bags carried</span><span class="ln">to your door, garage or barn,</span><span class="ln">or loaded curbside.</span></p>
-          <div class="hs__ctas"><a href="delivery.html" class="btn btn--accent">See delivery days <i data-ic="arrow"></i></a><a href="shop.html?pet=horse" class="btn btn--glass">Shop horse feed</a></div>
-        </div>
-      </article>
-
-      <article class="hs__slide" data-label="December deals">
-        <img class="hs__img" src="assets/img/hero/dog.jpg" alt="Puppy holding a flower" loading="lazy">
-        <div class="container hs__content">
-          <h2 class="hs__title"><span class="ln">Stocking stuffers,</span><span class="ln">from $3.99.</span></h2>
-          <p class="hs__text"><span class="ln">Biscuits, dental chews, toys and more,</span><span class="ln">plus 20% off all CBD this month,</span><span class="ln">while supplies last.</span></p>
-          <div class="hs__ctas"><a href="specials.html" class="btn btn--accent">Shop December deals <i data-ic="arrow"></i></a><a href="specials.html#coupons" class="btn btn--glass">Coupon codes</a></div>
         </div>
       </article>
     </div>
@@ -70,9 +42,9 @@
     <div class="container">
       <div class="sec-head sec-head--center reveal"><h2>Delivery and Pickup</h2></div>
       <div class="fxs reveal-stagger">
-        <a class="fxs__col fxs__col--del" href="delivery.html"><span class="fxs__ic"><span data-ic="truck"></span></span><h3>Local Delivery</h3><p>Free over $49, order by <b data-cutoff>2pm</b> for the next delivery day.</p></a>
-        <a class="fxs__col fxs__col--pick" href="delivery.html#pickup"><span class="fxs__ic"><span data-ic="store"></span></span><h3>In-Store Pickup</h3><p>Always free and ready in about 2 hours.</p></a>
-        <a class="fxs__col fxs__col--curb" href="delivery.html#pickup"><span class="fxs__ic"><span data-ic="car"></span></span><h3>Curbside Pickup</h3><p>Call when you arrive and we load your car.</p></a>
+        <div class="fxs__col fxs__col--del"><span class="fxs__ic"><span data-ic="truck"></span></span><h3>Local Delivery</h3><p>Free over $49, order by <b data-cutoff>2pm</b> for the next delivery day.</p></div>
+        <div class="fxs__col fxs__col--pick"><span class="fxs__ic"><span data-ic="store"></span></span><h3>In-Store Pickup</h3><p>Always free and ready in about 2 hours.</p></div>
+        <div class="fxs__col fxs__col--curb"><span class="fxs__ic"><span data-ic="car"></span></span><h3>Curbside Pickup</h3><p>Call when you arrive and we load your car.</p></div>
       </div>
       <div class="fxs__zip reveal">
         <span class="fxs__ziplabel">Do we deliver to you?</span>
@@ -106,10 +78,17 @@
   <section class="section">
     <div class="container">
       <div class="sec-head sec-head--center reveal"><h2>New Arrivals</h2></div>
-      <a class="newx__banner reveal" href="specials.html">
-        <div class="newx__copy"><span class="tag tag--accent">Featured collection</span><h3>Holiday stocking stuffers</h3><p>Treats and chews from $3.99, plus 20% off all CBD this month.</p><span class="btn btn--accent btn--sm">Shop the collection <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-        <div class="newx__img"><img src="assets/img/special-holiday.jpg" alt="Holiday stocking stuffers" loading="lazy"></div>
-      </a>
+      <div class="hpromo reveal" data-promo aria-roledescription="carousel" aria-label="Current specials">
+        <div class="hpromo__track">
+          <a class="hpromo__slide" href="specials.html" data-cta="Shop stocking stuffers" aria-label="Holiday stocking stuffer specials"><span class="hpromo__bg" style="background-image:url('assets/img/special-holiday.jpg')" aria-hidden="true"></span><img src="assets/img/special-holiday.jpg" alt="Stocking stuffer specials flyer"></a>
+          <a class="hpromo__slide" href="product.html?id=sp-cbd-chews" data-cta="Get 20% off CBD" aria-label="20% off all CBD"><span class="hpromo__bg" style="background-image:url('assets/img/special-cbd.jpg')" aria-hidden="true"></span><img src="assets/img/special-cbd.jpg" alt="20% off all CBD flyer" loading="lazy"></a>
+          <a class="hpromo__slide" href="locations.html" data-cta="Find a clinic near you" aria-label="Mobile care clinic"><span class="hpromo__bg" style="background-image:url('assets/img/shot-clinic.jpg')" aria-hidden="true"></span><img src="assets/img/shot-clinic.jpg" alt="Don't miss the next mobile care clinic" loading="lazy"></a>
+        </div>
+        <button class="hpromo__nav hpromo__nav--prev" type="button" data-promo-dir="-1" aria-label="Previous slide"><svg class="icon" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button class="hpromo__nav hpromo__nav--next" type="button" data-promo-dir="1" aria-label="Next slide"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <div class="hpromo__dots"></div>
+        <a class="btn btn--accent hpromo__cta" href="specials.html"><span class="hpromo__cta-txt">Shop stocking stuffers</span> <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
       <div class="grid grid--4 reveal-stagger" id="newGrid"></div>
       <div class="sec-more reveal"><a href="shop.html?sort=new" class="btn btn--outline">Shop new arrivals <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     </div>

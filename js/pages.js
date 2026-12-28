@@ -119,7 +119,8 @@ function home(){
   $('#storeList').innerHTML = D.stores.map(s=>{ const st=W.storeStatus(s); return `<button type="button" class="stx__tab" role="tab" aria-selected="false" data-store="${s.id}"><i class="${st.open?'is-open':''}"></i>${s.name}</button>`; }).join('');
   const drawStore = id => {
     const s=D.stores.find(x=>x.id===id); if(!s) return; const st=W.storeStatus(s); const h=W.hoursFor(s,today); const zone=D.zones.find(z=>z.store===s.id);
-    if(curStore!==id || !$('#stxMap').src){ if(!mqMap.matches){ $('#stxMap').src = mapSrc(s); $('#stxMap').title = `Map of the ${s.name} store`; } }
+    const prev=curStore, ids=D.stores.map(x=>x.id);
+    if(curStore!==id || !$('#stxMap').src){ if(!mqMap.matches){ const fr=$('#stxMap'); if(prev&&prev!==id){ fr.parentElement.classList.add('is-loading'); fr.onload=()=>fr.parentElement.classList.remove('is-loading'); } fr.src = mapSrc(s); fr.title = `Map of the ${s.name} store`; } }
     curStore = id;
     $('#storePanel').innerHTML = `
       <div class="stx__photo"><img src="${s.img}" alt="${s.name} storefront"><span class="stx__status ${st.open?'is-open':''}"><i></i>${st.text}</span>
@@ -136,8 +137,11 @@ function home(){
         <a class="btn btn--primary" href="${dirUrl(s)}" target="_blank" rel="noopener">${icon('pin','icon--sm')} Directions</a>
         <a class="btn btn--outline" href="${tel(s)}">${icon('phone','icon--sm')} Call</a>
       </div>`;
+    if(prev && prev!==id){ const pn=$('#storePanel'); pn.classList.remove('is-in-l','is-in-r'); void pn.offsetWidth; pn.classList.add(ids.indexOf(id)<ids.indexOf(prev)?'is-in-l':'is-in-r'); pn.scrollTop=0; }
   };
-  const pick = id => { $$('.stx__tab').forEach(t=>{ const on=t.dataset.store===id; t.classList.toggle('is-active',on); t.setAttribute('aria-selected',on); }); drawStore(id); };
+  const movePill = () => { const wrap=$('#storeList'), t=$('.stx__tab.is-active',wrap); if(!t) return; wrap.classList.add('has-pill'); wrap.style.setProperty('--pill-x',t.offsetLeft+'px'); wrap.style.setProperty('--pill-w',t.offsetWidth+'px'); };
+  window.addEventListener('resize', movePill);
+  const pick = id => { $$('.stx__tab').forEach(t=>{ const on=t.dataset.store===id; t.classList.toggle('is-active',on); t.setAttribute('aria-selected',on); }); movePill(); drawStore(id); };
   $('#storeList').addEventListener('click', e=>{ const b=e.target.closest('[data-store]'); if(b){ pick(b.dataset.store); $('#storeMsg').textContent=''; } });
   $('#storeList').addEventListener('keydown', e=>{ if(!['ArrowLeft','ArrowRight'].includes(e.key)) return; const t=$$('.stx__tab'); const i=t.indexOf(document.activeElement); if(i<0) return; const n=t[(i+(e.key==='ArrowRight'?1:t.length-1))%t.length]; n.focus(); n.click(); });
   $('#storePanel').addEventListener('click', e=>{ const t=e.target.closest('.stx__today'); if(!t) return; hoursOpen=!hoursOpen; t.setAttribute('aria-expanded',hoursOpen); $('#stxWeek').hidden=!hoursOpen; });
@@ -606,7 +610,20 @@ function brands(){
   const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
   const has = new Set(list.map(b=>b.name[0].toUpperCase()));
   $('#letters').innerHTML = `<button class="is-active" data-l="">All</button>` + letters.map(l=>`<button data-l="${l}" ${has.has(l)?'':'disabled'}>${l}</button>`).join('');
-  const draw = l => { $('#brandGrid').innerHTML = list.filter(b=>!l||b.name[0].toUpperCase()===l).map(b=>{ const n=D.products.filter(p=>p.brand===b.id).length; const pets=[...new Set(D.products.filter(p=>p.brand===b.id).flatMap(W.petsOf))].map(x=>W.pet(x).name).join(', '); return `<a class="brand-card" href="shop.html?brand=${b.id}"><div class="brand-card__mark">${b.name}</div><b>${b.name}</b><small>${b.tag}</small><small>${n} product${n===1?'':'s'} · ${pets}</small><span class="link-arrow" style="margin-top:8px">Shop brand ${icon('arrow')}</span></a>`; }).join(''); };
+  const draw = l => { $('#brandGrid').innerHTML = list.filter(b=>!l||b.name[0].toUpperCase()===l).map(b=>{
+    const items=D.products.filter(p=>p.brand===b.id), n=items.length;
+    const pets=[...new Set(items.flatMap(W.petsOf))].map(x=>W.pet(x).name);
+    const chips=pets.slice(0,3).map(x=>`<span>${esc(x)}</span>`).join('') + (pets.length>3?`<span class="is-more">+${pets.length-3}</span>`:'');
+    const logo=b.logo ? `<img src="${b.logo}" alt="${esc(b.name)} logo" loading="lazy"${b.invert?' class="is-invert"':''}>` : `<span class="bcard__word">${esc(b.name)}</span>`;
+    return `<a class="bcard" href="shop.html?brand=${b.id}" aria-label="Shop ${esc(b.name)}">
+      <div class="bcard__logo">${logo}<span class="bcard__count">${n} product${n===1?'':'s'}</span></div>
+      <div class="bcard__body">
+        <b class="bcard__name">${esc(b.name)}</b>
+        <small class="bcard__tag">${esc(b.tag)}</small>
+        ${chips?`<div class="bcard__pets">${chips}</div>`:''}
+        <span class="bcard__cta">Shop brand <i>${icon('arrow')}</i></span>
+      </div>
+    </a>`; }).join(''); };
   $('#letters').addEventListener('click', e=>{ const b=e.target.closest('[data-l]'); if(!b||b.disabled) return; $$('#letters button').forEach(x=>x.classList.toggle('is-active',x===b)); draw(b.dataset.l); });
   draw('');
 }
