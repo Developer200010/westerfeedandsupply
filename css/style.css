@@ -606,8 +606,9 @@ em.accent,.accent{font-style:italic;color:var(--accent)}
   .fx__facts{grid-template-columns:1fr}
   .fx__facts>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px}
   .fx__facts b{margin:0;text-align:right}
-  .hpromo__slide{height:340px}
-  .hpromo__slide img{height:auto;max-height:100%}
+  .hpromo__slide{height:auto;display:block;aspect-ratio:600/776}
+  .hpromo__slide img{display:block;width:100%;height:100%;max-height:none;object-fit:cover;object-position:center;box-shadow:none}
+  .hpromo__bg{display:none}
   .hpromo__nav{width:34px;height:34px}
   .hpromo__nav--prev{left:8px}.hpromo__nav--next{right:8px}
   .hpromo__cta{position:static;display:flex;justify-content:center;margin:0;border-radius:0}
@@ -2061,11 +2062,16 @@ html.no-scroll{overflow:hidden}
 .btn:has(path[d="M5 12h14M13 6l6 6-6 6"]),
 .btn:has(path[d="M5 12h14M13 6l6 6-6 6"]):hover,
 .btn:has(path[d="M5 12h14M13 6l6 6-6 6"]):focus-visible{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(229,72,43,.22);transform:none;backdrop-filter:none;-webkit-backdrop-filter:none}
-.btn:has(path[d="M5 12h14M13 6l6 6-6 6"]) .icon{transform:none;overflow:visible}
-.btn:has(path[d="M5 12h14M13 6l6 6-6 6"]):hover svg:has(path[d="M5 12h14M13 6l6 6-6 6"]),
-.btn:has(path[d="M5 12h14M13 6l6 6-6 6"]):focus-visible svg:has(path[d="M5 12h14M13 6l6 6-6 6"]){animation:btnArrow .5s var(--ease)}
-@keyframes btnArrow{0%{transform:translateX(0);opacity:1}45%{transform:translateX(14px);opacity:0}46%{transform:translateX(-14px);opacity:0}100%{transform:translateX(0);opacity:1}}
-@media (prefers-reduced-motion:reduce){.btn:has(path[d="M5 12h14M13 6l6 6-6 6"]) svg{animation:none!important}}
+/* Hover: the right-side arrow slides out and a matching arrow slides in on the LEFT of the label (still pointing right) */
+.btn:has(path[d="M5 12h14M13 6l6 6-6 6"])::before{content:"";flex:none;width:0;height:17px;margin-right:-10px;opacity:0;transform:translateX(-10px);background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/17px 17px no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/17px 17px no-repeat;
+  transition:width .35s var(--ease),margin .35s var(--ease),opacity .25s,transform .35s var(--ease)}
+.btn--sm:has(path[d="M5 12h14M13 6l6 6-6 6"])::before{height:15px}
+.btn:has(path[d="M5 12h14M13 6l6 6-6 6"]) svg:has(path[d="M5 12h14M13 6l6 6-6 6"]){flex:none;transform:none;animation:none;transition:width .35s var(--ease),margin .35s var(--ease),opacity .25s,transform .35s var(--ease)}
+.btn:has(path[d="M5 12h14M13 6l6 6-6 6"]):hover::before,.btn:has(path[d="M5 12h14M13 6l6 6-6 6"]):focus-visible::before{width:17px;margin-right:0;opacity:1;transform:none}
+.btn:has(path[d="M5 12h14M13 6l6 6-6 6"]):hover svg:has(path[d="M5 12h14M13 6l6 6-6 6"]),.btn:has(path[d="M5 12h14M13 6l6 6-6 6"]):focus-visible svg:has(path[d="M5 12h14M13 6l6 6-6 6"]){width:0;margin-left:-10px;opacity:0;transform:translateX(10px)}
+@media (prefers-reduced-motion:reduce){.btn:has(path[d="M5 12h14M13 6l6 6-6 6"])::before,.btn:has(path[d="M5 12h14M13 6l6 6-6 6"]) svg{transition:none}}
 
 /* Hero: single announcement image, copy + buttons top center (animals sit along the bottom of the photo) */
 .hs__slide--top{align-items:flex-start}

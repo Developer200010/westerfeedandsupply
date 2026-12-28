@@ -470,7 +470,7 @@ function initPromo(){
     let t; track.addEventListener('scroll',()=>{ clearTimeout(t); t=setTimeout(()=>{ i=Math.round(track.scrollLeft/track.clientWidth); mark(); },80); },{passive:true});
     p.addEventListener('mouseenter',()=>clearInterval(timer));
     p.addEventListener('mouseleave',restart);
-    window.addEventListener('resize',()=>track.scrollTo({left:i*track.clientWidth,behavior:'auto'}));
+    window.addEventListener('resize',()=>{ track.scrollTo({left:i*track.clientWidth,behavior:'auto'}); });
     mark(); restart();
   });
 }
