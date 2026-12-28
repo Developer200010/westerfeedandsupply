@@ -612,15 +612,12 @@ function brands(){
   $('#letters').innerHTML = `<button class="is-active" data-l="">All</button>` + letters.map(l=>`<button data-l="${l}" ${has.has(l)?'':'disabled'}>${l}</button>`).join('');
   const draw = l => { $('#brandGrid').innerHTML = list.filter(b=>!l||b.name[0].toUpperCase()===l).map(b=>{
     const items=D.products.filter(p=>p.brand===b.id), n=items.length;
-    const pets=[...new Set(items.flatMap(W.petsOf))].map(x=>W.pet(x).name);
-    const chips=pets.slice(0,3).map(x=>`<span>${esc(x)}</span>`).join('') + (pets.length>3?`<span class="is-more">+${pets.length-3}</span>`:'');
     const logo=b.logo ? `<img src="${b.logo}" alt="${esc(b.name)} logo" loading="lazy"${b.invert?' class="is-invert"':''}>` : `<span class="bcard__word">${esc(b.name)}</span>`;
     return `<a class="bcard" href="shop.html?brand=${b.id}" aria-label="Shop ${esc(b.name)}">
       <div class="bcard__logo">${logo}<span class="bcard__count">${n} product${n===1?'':'s'}</span></div>
       <div class="bcard__body">
         <b class="bcard__name">${esc(b.name)}</b>
         <small class="bcard__tag">${esc(b.tag)}</small>
-        ${chips?`<div class="bcard__pets">${chips}</div>`:''}
         <span class="bcard__cta">Shop brand <i>${icon('arrow')}</i></span>
       </div>
     </a>`; }).join(''); };
