@@ -2352,3 +2352,7 @@ button,input,select,textarea,optgroup{font-family:inherit}
   .carousel--grid-sm .carousel__track>:nth-child(n+5){display:none}
   .section:has(.carousel--grid-sm) .carousel__nav{display:none}
 }
+
+/* Featured Deals: promo slider is the only content, so no gap under it; sits right after New Arrivals */
+.section--deals{padding-top:0}
+.section--deals .hpromo{margin-bottom:0}
