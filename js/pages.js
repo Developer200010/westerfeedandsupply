@@ -752,7 +752,7 @@ function locations(){
   });
   if(W.param('store')) openStore(W.param('store'));
 
-  $('#clinicGrid').innerHTML = D.stores.map(s=>`<div class="panel" style="text-align:center"><span class="trust__ic" style="margin:0 auto 12px">${icon('syringe')}</span><h3>${s.name}</h3><p style="margin:0 0 4px"><b>${s.clinic}</b></p><p class="muted" style="margin:0">${s.address} · ${s.phone}</p></div>`).join('');
+  if($('#clinicGrid')) $('#clinicGrid').innerHTML = D.stores.map(s=>`<div class="panel" style="text-align:center"><span class="trust__ic" style="margin:0 auto 12px">${icon('syringe')}</span><h3>${s.name}</h3><p style="margin:0 0 4px"><b>${s.clinic}</b></p><p class="muted" style="margin:0">${s.address} · ${s.phone}</p></div>`).join('');
 }
 
 /* ---------- Blog ---------- */
@@ -760,8 +760,50 @@ function blog(){
   const id = W.param('post'); const post = D.posts.find(p=>p.id===id);
   if(post){
     document.title = post.title + ' | Western Feed & Pet Supply';
-    $('#blogRoot').innerHTML = `<article class="article"><div class="crumbs"><a href="index.html">Home</a><span><a href="blog.html">Blog</a></span><span>${post.cat}</span></div><span class="post__date">${post.date} · ${post.cat}</span><h1>${esc(post.title)}</h1><div class="article__img"><img src="${post.img}" alt=""></div>${post.body.map(p=>`<p>${esc(p)}</p>`).join('')}<a href="blog.html" class="btn btn--outline" style="margin-top:20px">${icon('left')} Back to all posts</a></article>
-      <div style="margin-top:60px"><h2>More from the Barn</h2><div class="grid grid--3">${D.posts.filter(p=>p.id!==id).slice(0,3).map(postCard).join('')}</div></div>`;
+    document.body.classList.add('is-article');
+    const words = [post.excerpt, ...post.body].join(' ').split(/\s+/).length, mins = Math.max(2, Math.round(words/200)+1);
+    const [lead, ...rest] = post.body;
+    // pull quote = first sentence of the second paragraph
+    const quote = (rest[0]||'').split(/(?<=\.)\s/)[0];
+    const pets = {Wildlife:['wildlife'], Equine:['horse'], 'Dog & Cat':['dog','cat']}[post.cat] || [];
+    const shop = D.products.filter(p=>pets.includes(p.pet)).slice(0,4);
+    const url = encodeURIComponent(location.href), ttl = encodeURIComponent(post.title);
+    const linkIc = '<svg class="icon" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>';
+    const share = `<div class="ed-share" aria-label="Share this story">
+        <button type="button" class="ed-share__btn" data-copy aria-label="Copy link">${linkIc}</button>
+        <a class="ed-share__btn" href="https://www.facebook.com/sharer/sharer.php?u=${url}" target="_blank" rel="noopener" aria-label="Share on Facebook">${icon('fb')}</a>
+        <a class="ed-share__btn" href="mailto:?subject=${ttl}&body=${url}" aria-label="Share by email">${icon('mail')}</a></div>`;
+    const arrowSvg = '<svg class="icon icon--arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+    $('#blogRoot').innerHTML = `<article class="ed">
+      <header class="ed-head">
+        <div class="crumbs"><a href="index.html">Home</a><span><a href="blog.html">Blog</a></span><span>${esc(post.cat)}</span></div>
+        <span class="ed-kicker">${esc(post.cat)}</span>
+        <h1 class="ed-title">${esc(post.title)}</h1>
+        <p class="ed-dek">${esc(post.excerpt)}</p>
+        <div class="ed-byline">
+          <img src="assets/img/logo-badge.png" alt="" class="ed-byline__av">
+          <div class="ed-byline__who"><b>The Western Feed Team</b><span>${post.date} · ${mins} min read</span></div>
+          ${share}
+        </div>
+      </header>
+      <figure class="ed-cover"><img src="${post.img}" alt="${esc(post.title)}"><figcaption>From the Barn · ${esc(post.cat)} notes from our Sacramento stores</figcaption></figure>
+      <div class="ed-body">
+        <p class="ed-lead">${esc(lead)}</p>
+        ${quote?`<blockquote class="ed-quote"><p>${esc(quote)}</p><cite>Western Feed &amp; Pet Supply</cite></blockquote>`:''}
+        ${rest.map(t=>`<p>${esc(t)}</p>`).join('')}
+        <aside class="ed-note">
+          <span class="ed-note__ic">${icon('chat')}</span>
+          <div><b>Questions? Ask the people who feed them too.</b><p>Our team has been helping Sacramento families since 1932. Stop by any of our three stores or give us a call.</p></div>
+          <a href="locations.html" class="btn btn--accent btn--sm">Find a store ${arrowSvg}</a>
+        </aside>
+        <div class="ed-foot"><span>Filed under <a href="blog.html">${esc(post.cat)}</a></span>${share}</div>
+      </div>
+    </article>
+    ${shop.length?`<section class="ed-shop"><div class="ed-sec-head"><span class="ed-kicker">Shop this story</span><h2>Everything mentioned, in stock</h2></div><div class="grid grid--4">${shop.map(W.productCard).join('')}</div></section>`:''}
+    <section class="ed-more"><div class="ed-sec-head"><span class="ed-kicker">Keep reading</span><h2>More from the Barn</h2></div><div class="grid grid--3">${D.posts.filter(p=>p.id!==id).slice(0,3).map(postCard).join('')}</div>
+      <div class="sec-more"><a href="blog.html" class="btn btn--accent">All stories ${arrowSvg}</a></div></section>`;
+    $('#blogRoot').addEventListener('click', e=>{ const c=e.target.closest('[data-copy]'); if(!c) return;
+      (navigator.clipboard?navigator.clipboard.writeText(location.href):Promise.reject()).then(()=>W.toast('Link copied'),()=>W.toast('Copy the link from the address bar')); });
     return;
   }
   const cats = ['All', ...new Set(D.posts.map(p=>p.cat))];
