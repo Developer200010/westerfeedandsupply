@@ -445,29 +445,58 @@ function initCarousels(){
   });
 }
 
-/* ---------- Promo slider (full-image, one slide per view) ---------- */
-function initPromo(){
-  $$('[data-promo]').forEach(p=>{
-    const track=$('.hpromo__track',p), slides=$$('.hpromo__slide',p), dotsWrap=$('.hpromo__dots',p);
-    if(!slides.length) return;
-    let i=0, timer;
-    const dots=slides.map((_,n)=>{ const d=document.createElement('button'); d.type='button'; d.setAttribute('aria-label','Go to slide '+(n+1)); d.addEventListener('click',()=>{ go(n); restart(); }); dotsWrap.appendChild(d); return d; });
-    const cta=$('.hpromo__cta',p), ctaTxt=cta&&$('.hpromo__cta-txt',cta);
-    const mark=()=>{
-      dots.forEach((d,n)=>d.classList.toggle('is-on',n===i));
-      const s=slides[i]; if(!cta||cta.getAttribute('href')===s.getAttribute('href')) return;
-      cta.classList.add('is-swap');
-      setTimeout(()=>{ cta.href=s.getAttribute('href'); ctaTxt.textContent=s.dataset.cta||'Shop now'; cta.classList.remove('is-swap'); },180);
-    };
-    const go=n=>{ i=(n+slides.length)%slides.length; track.scrollTo({left:i*track.clientWidth}); mark(); };
-    const restart=()=>{ clearInterval(timer); timer=setInterval(()=>go(i+1),5000); };
-    $$('[data-promo-dir]',p).forEach(b=>b.addEventListener('click',()=>{ go(i+(+b.dataset.promoDir)); restart(); }));
-    let t; track.addEventListener('scroll',()=>{ clearTimeout(t); t=setTimeout(()=>{ i=Math.round(track.scrollLeft/track.clientWidth); mark(); },80); },{passive:true});
-    p.addEventListener('mouseenter',()=>clearInterval(timer));
-    p.addEventListener('mouseleave',restart);
-    window.addEventListener('resize',()=>{ track.scrollTo({left:i*track.clientWidth,behavior:'auto'}); });
-    mark(); restart();
+/* ---------- Featured Deals: flyer tilt, mobile scroll stack, discount count-up ---------- */
+function initDeals(){
+  const wrap=$('[data-deals]');
+  if(!wrap||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  if(matchMedia('(hover:hover)').matches) $$('.deal',wrap).forEach(d=>{
+    const tilt=(x,y)=>{ d.style.setProperty('--ry',x+'deg'); d.style.setProperty('--rx',y+'deg'); };
+    d.addEventListener('pointermove',e=>{
+      const r=d.getBoundingClientRect();
+      tilt(((e.clientX-r.left)/r.width-.5)*18,(.5-(e.clientY-r.top)/r.height)*14);
+    });
+    d.addEventListener('pointerleave',()=>tilt(0,0));
   });
+  /* mobile: cards pin and stack, driven by scroll position */
+  const cards=$$('.deal',wrap), mq=matchMedia('(max-width:640px)'), PEEK=10;
+  let tops=[], H=0, tick=false, lastW=0;
+  const draw=()=>{
+    tick=false;
+    if(!mq.matches||!H) return;
+    const pos=cards.map(d=>d.getBoundingClientRect().top);
+    for(let n=1;n<cards.length;n++){
+      const p=Math.min(1,Math.max(0,1-(pos[n]-tops[n])/H)).toFixed(3);
+      cards[n].style.setProperty('--p',p);
+      if(n===1) cards[0].style.setProperty('--p',p);
+    }
+  };
+  const measure=()=>{
+    wrap.classList.toggle('is-stack',mq.matches);
+    cards.forEach(d=>d.style.removeProperty('--h'));
+    if(!mq.matches) return;
+    H=Math.max(...cards.map(d=>d.offsetHeight));
+    const hdr=$('#header'), base=Math.min((hdr?hdr.offsetHeight:0)+10, innerHeight-H-PEEK-12);
+    tops=cards.map((_,n)=>base+n*PEEK);
+    cards.forEach((d,n)=>{ d.style.setProperty('--h',H+'px'); d.style.setProperty('--top',tops[n]+'px'); });
+    draw();
+  };
+  measure(); lastW=innerWidth;
+  addEventListener('load',measure);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(measure);
+  /* width only: the mobile address bar showing or hiding must not re-pin the cards mid-scroll */
+  addEventListener('resize',()=>{ if(innerWidth!==lastW){ lastW=innerWidth; measure(); } });
+  addEventListener('scroll',()=>{ if(!tick){ tick=true; requestAnimationFrame(draw); } },{passive:true});
+
+  const num=$('[data-countup]',wrap);
+  if(!num||!('IntersectionObserver' in window)) return;
+  const io=new IntersectionObserver(es=>{
+    if(!es.some(e=>e.isIntersecting)) return;
+    io.disconnect();
+    const end=+num.dataset.countup, t0=performance.now();
+    const step=t=>{ const p=Math.min(1,Math.max(0,(t-t0)/1200)); num.textContent=Math.round(end*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  },{threshold:.6});
+  io.observe(num);
 }
 
 /* ---------- Accordions (FAQ / mobile menu / filters) ---------- */
@@ -520,7 +549,7 @@ function init(){
   document.addEventListener('keydown', e=>{ if(e.key==='Escape') closePanels(); });
   document.addEventListener('cart:change', drawCart);
   initCarousels();
-  initPromo();
+  initDeals();
   requestAnimationFrame(initReveal);
 }
 

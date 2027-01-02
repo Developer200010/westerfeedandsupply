@@ -6,7 +6,7 @@
 <title>Western Feed & Pet Supply | Pet Food, Feed & Supplies, Sacramento Since 1932</title>
 <meta name="description" content="Dog and cat food, horse feed, hay, wild bird seed and supplies with free local delivery, in-store pickup and curbside at three Sacramento-area stores.">
 <link rel="icon" href="assets/img/logo-badge.png">
-<link rel="stylesheet" href="css/style.css?v=22">
+<link rel="stylesheet" href="css/style.css?v=29">
 </head>
 <body data-page="home">
 <div id="site-header"></div>
@@ -55,19 +55,32 @@
     </div>
   </section>
 
-  <!-- ===== 3b. Featured Deals (promo slider) ===== -->
+  <!-- ===== 3b. Featured Deals (full flyers, side by side) ===== -->
   <section class="section section--deals">
     <div class="container">
       <div class="sec-head sec-head--center reveal"><h2>Featured Deals</h2></div>
-      <div class="hpromo reveal" data-promo aria-roledescription="carousel" aria-label="Featured deals">
-        <div class="hpromo__track">
-          <a class="hpromo__slide" href="specials.html" data-cta="Shop stocking stuffers" aria-label="Holiday stocking stuffer specials"><span class="hpromo__bg" style="background-image:url('assets/img/special-holiday.jpg')" aria-hidden="true"></span><img src="assets/img/special-holiday.jpg" alt="Stocking stuffer specials flyer"></a>
-          <a class="hpromo__slide" href="product.html?id=sp-cbd-chews" data-cta="Get 20% off CBD" aria-label="20% off all CBD"><span class="hpromo__bg" style="background-image:url('assets/img/special-cbd.jpg')" aria-hidden="true"></span><img src="assets/img/special-cbd.jpg" alt="20% off all CBD flyer" loading="lazy"></a>
-        </div>
-        <button class="hpromo__nav hpromo__nav--prev" type="button" data-promo-dir="-1" aria-label="Previous slide"><svg class="icon" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-        <button class="hpromo__nav hpromo__nav--next" type="button" data-promo-dir="1" aria-label="Next slide"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        <div class="hpromo__dots"></div>
-        <a class="btn btn--accent hpromo__cta" href="specials.html"><span class="hpromo__cta-txt">Shop stocking stuffers</span> <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <div class="deals reveal-stagger" data-deals>
+        <a class="deal deal--holiday" href="specials.html">
+          <span class="deal__stage"><span class="deal__float"><img src="assets/img/special-holiday.jpg" width="600" height="776" alt="Stocking stuffer specials flyer: items at $15.99, $8.99 and $3.99 each" loading="lazy" decoding="async"></span></span>
+          <div class="deal__body">
+            <h3>Stocking Stuffer Specials</h3>
+            <ul class="deal__tiers">
+              <li><b>$15.99</b><span>Hot Hen poultry supplement, ½ lb chicken jerky, CBD soft chews</span></li>
+              <li><b>$8.99</b><span>Pig ear bags, 20 lb wild bird seed, 1 lb mealworms, Zukes Minis 6 oz</span></li>
+              <li><b>$3.99</b><span>4" rolled cow cheeks, Churu Cat 4 pk, medium yak chews</span></li>
+            </ul>
+            <span class="btn btn--accent">Shop stocking stuffers <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+        <a class="deal deal--cbd" href="product.html?id=sp-cbd-chews">
+          <span class="deal__stage"><span class="deal__float"><img src="assets/img/special-cbd.jpg" width="600" height="900" alt="CBD 20% off flyer: oils, biscuits and soft chews" loading="lazy" decoding="async"></span></span>
+          <div class="deal__body">
+            <h3>CBD for Dogs and Cats</h3>
+            <div class="deal__big"><span data-countup="20">20</span>% off</div>
+            <p>Oils, biscuits and soft chews. Discount applied automatically.</p>
+            <span class="btn btn--accent">Get 20% off CBD <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
       </div>
     </div>
   </section>
@@ -86,9 +99,9 @@
     <div class="container">
       <div class="sec-head sec-head--center reveal"><h2>Delivery and Pickup</h2></div>
       <div class="fxs reveal-stagger">
-        <div class="fxs__col fxs__col--del"><span class="fxs__ic"><span data-ic="truck"></span></span><h3>Local Delivery</h3><p>Free over $49, order by <b data-cutoff>2pm</b> for the next delivery day.</p></div>
-        <div class="fxs__col fxs__col--pick"><span class="fxs__ic"><span data-ic="store"></span></span><h3>In-Store Pickup</h3><p>Always free and ready in about 2 hours.</p></div>
-        <div class="fxs__col fxs__col--curb"><span class="fxs__ic"><span data-ic="car"></span></span><h3>Curbside Pickup</h3><p>Call when you arrive and we load your car.</p></div>
+        <div class="fxs__col fxs__col--del"><span class="fxs__ic"><img src="assets/img/icons/fulfil-delivery.webp" width="448" height="364" alt="" loading="lazy" decoding="async"></span><h3>Local Delivery</h3><p>Free over $49, order by <b data-cutoff>2pm</b> for the next delivery day.</p></div>
+        <div class="fxs__col fxs__col--pick"><span class="fxs__ic"><img src="assets/img/icons/fulfil-store.webp" width="448" height="364" alt="" loading="lazy" decoding="async"></span><h3>In-Store Pickup</h3><p>Always free and ready in about 2 hours.</p></div>
+        <div class="fxs__col fxs__col--curb"><span class="fxs__ic"><img src="assets/img/icons/fulfil-curbside.webp" width="448" height="364" alt="" loading="lazy" decoding="async"></span><h3>Curbside Pickup</h3><p>Call when you arrive and we load your car.</p></div>
       </div>
       <div class="fxs__zip reveal">
         <span class="fxs__ziplabel">Do we deliver to you?</span>
@@ -179,7 +192,7 @@
 
 <div id="site-footer"></div>
 <script src="js/data.js?v=22"></script>
-<script src="js/core.js?v=22"></script>
+<script src="js/core.js?v=25"></script>
 <script src="js/pages.js?v=22"></script>
 </body>
 </html>
